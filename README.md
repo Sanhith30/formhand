@@ -6,7 +6,7 @@ Formhand is a small browser extension that fills web forms from answers you save
 
 It recognises the questions it knows, highlights the ones it is unsure about, leaves the rest for you, and **never submits anything**. You always review and press Submit yourself.
 
-> **Status:** early version (0.5.0). Unofficial, not affiliated with Google. The logic is tested on mock pages; testing on more real forms is ongoing. Desktop Chrome is the target; other Chromium browsers (Edge, Brave) should work but are untested. Does not work on phones.
+> **Status:** early version (0.4.1). Unofficial, not affiliated with Google. The logic is tested on mock pages; testing on more real forms is ongoing. Desktop Chrome is the target; other Chromium browsers (Edge, Brave) should work but are untested. Does not work on phones.
 
 ---
 
@@ -16,17 +16,16 @@ It recognises the questions it knows, highlights the ones it is unsure about, le
 3. [Features](#features)
 4. [Install (free)](#install-free)
 5. [Quick start (3 minutes)](#quick-start-3-minutes)
-6. [The floating button](#the-floating-button)
-7. [Setting up your answers](#setting-up-your-answers)
-8. [What the colours mean](#what-the-colours-mean)
-9. [What it can and cannot fill](#what-it-can-and-cannot-fill)
-10. [How matching works](#how-matching-works)
-11. [Safety and privacy](#safety-and-privacy)
-12. [Troubleshooting and FAQ](#troubleshooting-and-faq)
-13. [Known limitations](#known-limitations)
-14. [For developers](#for-developers)
-15. [Roadmap](#roadmap)
-16. [License and disclaimer](#license-and-disclaimer)
+6. [Setting up your answers](#setting-up-your-answers)
+7. [What the colours mean](#what-the-colours-mean)
+8. [What it can and cannot fill](#what-it-can-and-cannot-fill)
+9. [How matching works](#how-matching-works)
+10. [Safety and privacy](#safety-and-privacy)
+11. [Troubleshooting and FAQ](#troubleshooting-and-faq)
+12. [Known limitations](#known-limitations)
+13. [For developers](#for-developers)
+14. [Roadmap](#roadmap)
+15. [License and disclaimer](#license-and-disclaimer)
 
 ---
 
@@ -43,7 +42,7 @@ Many forms ask the same things again and again: name, email, phone, college, bra
 If it is not sure which answer a question wants (for example "Mobile number (WhatsApp)" could mean your phone or your WhatsApp number), it leaves the question blank rather than guess.
 
 ## Features
-- **One-click fill** from the toolbar button, or from an optional **floating button** on Google Forms.
+- **One-click fill** from the toolbar button.
 - **Colour-coded review**: green (confident), amber (please check), red dashes (yours to answer).
 - **Understands different wordings** of the same question, with safety rules so "Phone number of your guardian" never gets your own number.
 - **Other values for choice questions**: save "Computer Science and Engineering" and also "CSE", so a dropdown that lists only "CSE" still works.
@@ -73,23 +72,6 @@ Chrome may show a reminder about developer-mode extensions. That is normal for e
 3. Open a form (for example a Google Form link from WhatsApp, opened in desktop Chrome).
 4. Click the Formhand icon, then **Fill from my answers**.
 5. Check the highlights, fix anything wrong, then press **Submit** yourself.
-
-## The floating button
-An optional round button on Google Forms, so you do not have to open the toolbar menu.
-
-**Turn it on:** Formhand icon, **Edit my answers**, tick **Show a floating Formhand button on Google Forms**. Chrome asks for permission to read `docs.google.com/forms` pages; allow it, then reload any open form.
-
-**Use it:**
-- It appears at the bottom right of forms you fill in. Drag it anywhere; it remembers the spot.
-- Click it to fill. A small panel shows what was filled and what needs you, with **Undo** and **Hide button**.
-- On a multi-page form, click it again on each page.
-
-**Good to know:**
-- It is **off by default**. Without it, Formhand touches a page only when you click the toolbar icon.
-- It appears only on pages where you answer a form, not in the form editor or after you submit.
-- It **never fills sensitive answers**; use the toolbar button (with *Include sensitive answers* ticked) for those.
-- Only a real click from you triggers it; a web page's own scripts cannot press it.
-- Turn it off in the same place; Formhand then gives the permission back.
 
 ## Setting up your answers
 Each saved answer has:
@@ -154,7 +136,6 @@ Formhand does not use AI or send anything anywhere. It uses simple, predictable 
 | `activeTab` | Act on the page you are viewing, only when you click the icon |
 | `scripting` | Run the fill logic on that page |
 | `storage` | Keep your answers in your browser |
-| `docs.google.com/forms` (**optional**, only if you enable the floating button) | Show the button on Google Forms |
 
 - **Forms can be scams.** A link from an unknown sender can imitate a real form. Formhand shows the site's address in its popup and warns when the page is not a Google Form, but you still decide whether to trust a form.
 - **Your data file:** never commit or share your exported answers file.
@@ -178,9 +159,6 @@ Save the date day first (`30/04/2005`). Date fields need a recognisable day/mont
 **Dropdowns do not fill.**
 Dropdown support is experimental. Use **Check what it can see** to confirm it detects the question, and report the form's behaviour.
 
-**The floating button is missing.**
-Turn it on in *Edit my answers*, allow the permission, and reload the form. It only shows on form pages you answer (not the editor or the thank-you page).
-
 **Can I use it on my phone?**
 No. Chrome on phones does not support extensions like this.
 
@@ -200,9 +178,8 @@ No. It uses plain word-matching rules that run on your computer.
 formhand/            the extension (load this folder in Chrome)
   manifest.json      Manifest V3; no automatic content scripts
   content.js         scans the page, matches, fills, undoes (modes: fill, undo, scan, collect, snapshot, clear)
-  float.js           the optional floating button (content script, closed shadow DOM)
   popup.html/.js     toolbar popup: fill, undo, check, save sample
-  options.html/.js   answers editor, import/export, floating-button switch
+  options.html/.js   answers editor, import/export, settings
   store.js           storage helpers, starter answers, sensitive-data rules
   style.css, icons/  styling and icons
 formhand-tests/      regression tests (Node + jsdom) and sample pages
@@ -214,11 +191,9 @@ cd formhand-tests
 npm install
 npm test
 ```
-They cover filling, undo and learning on text/radio/checkbox/dropdown pages, the safety rules, the floating button, the opt-in permission flow, and package checks (every referenced file exists, no personal data file inside the extension). The sample pages are mocks of Google's markup. To test against real forms, click **Save test sample** on a form, check the file for private text, and place it in `formhand-tests/samples/` as `real-*.html`.
+They cover filling, undo and learning on text/radio/checkbox/dropdown pages, the safety rules, and package checks (every referenced file exists, no personal data file inside the extension). The sample pages are mocks of Google's markup. To test against real forms, click **Save test sample** on a form, check the file for private text, and place it in `formhand-tests/samples/` as `real-*.html`.
 
-**How the floating button is wired:** it is not declared in the manifest. The options page asks for the optional host permission, then registers `store.js`, `content.js` and `float.js` for `https://docs.google.com/forms/*` with `chrome.scripting.registerContentScripts`.
-
-**Releasing:** bump `version` in `formhand/manifest.json`, run the tests, zip the *contents* of `formhand/` (so `manifest.json` is at the top level), update `CHANGELOG.md`, and publish a GitHub release with the zip attached.
+**Releasing:** bump `version` in `formhand/manifest.json`, run the tests, zip the *contents* of `formhand/` (so `manifest.json` is at the top level), and publish a GitHub release with the zip attached.
 
 ## Roadmap
 - More real-form samples and fixes as Google changes
@@ -229,4 +204,3 @@ They cover filling, undo and learning on text/radio/checkbox/dropdown pages, the
 
 ## License and disclaimer
 MIT. See [LICENSE](LICENSE). Formhand is provided as is, with no warranty. It is an independent project and is not affiliated with or endorsed by Google. Always review every answer before you submit a form.
-
