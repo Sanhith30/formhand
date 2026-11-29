@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Formhand: my answers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>My answers</h1>
+    <p class="lead">Each answer has a name, the value to type, and other wordings forms use for the same question. Dates: write day first, like 30/04/2005. For checkbox questions, separate several choices with commas. Everything is stored only in this browser.</p>
+
+    <div class="bar">
+      <button id="add" class="primary">Add an answer</button>
+      <button id="export">Export</button>
+      <button id="import">Import</button>
+      <button id="wipe">Delete all saved answers</button>
+      <span id="status" class="status" aria-live="polite"></span>
+    </div>
+    <input type="file" id="file" accept="application/json" hidden>
+
+    <p class="settings">
+      <label for="logmode">Remember questions I couldn’t match from</label>
+      <select id="logmode">
+        <option value="google">Google Forms only</option>
+        <option value="all">Any site</option>
+        <option value="off">Nowhere</option>
+      </select>
+    </p>
+
+    <section id="unmatched" hidden>
+      <h2>Questions I couldn’t match</h2>
+      <p class="small">Forms asked these and no saved answer fit. Add each wording to an answer you already have, or make a new answer. Only the question text is kept here.</p>
+      <div id="ulist"></div>
+      <button id="uclear" class="link">Clear this list</button>
+    </section>
+
+    <h2 class="sec">Saved answers</h2>
+    <p id="firsthint" class="small" hidden>Your answers are blank. Click “Import” and choose your saved answers file (kept outside this folder), or fill them in below.</p>
+    <div id="list"></div>
+  </main>
+  <script src="store.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {"label":"Full name","value":"Test Student","aliases":["name"],"alts":[],"sensitive":false},
+  {"label":"Email","value":"test@example.com","aliases":["email id"],"alts":[],"sensitive":false},
+  {"label":"Phone","value":"9000000000","aliases":["phone number"],"alts":[],"sensitive":false},
+  {"label":"Date of birth","value":"30/04/2005","aliases":["date of birth","dob"],"alts":[],"sensitive":false},
+  {"label":"10th percentage","value":"92.4","aliases":["10th percentage cgpa"],"alts":[],"sensitive":false},
+  {"label":"Self-introduction","value":"Hello, I am a test student.","aliases":["tell us about yourself"],"alts":[],"sensitive":false},
+  {"label":"Gender","value":"Male","aliases":["gender"],"alts":["M","Man"],"sensitive":false},
+  {"label":"Degree","value":"B-Tech","aliases":["degree"],"alts":["Bachelor of Technology"],"sensitive":false},
+  {"label":"Active backlogs","value":"0","aliases":["any backlogs","do you have any backlogs"],"alts":["No","None","Nil"],"sensitive":false},
+  {"label":"Languages known","value":"English, Telugu, Hindi","aliases":["languages known"],"alts":[],"sensitive":false},
+  {"label":"Branch","value":"Computer Science and Engineering","aliases":["branch"],"alts":["CSE","CS"],"sensitive":false},
+  {"label":"Current year of study","value":"4th","aliases":["current year of study"],"alts":["IV","Final year","4"],"sensitive":false}
+]

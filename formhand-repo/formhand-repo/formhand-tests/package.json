@@ -1,0 +1,6 @@
+{
+  "name": "formhand-tests",
+  "private": true,
+  "scripts": { "test": "node run.js" },
+  "devDependencies": { "jsdom": "^31.0.1" }
+}
