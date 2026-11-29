@@ -34,4 +34,4 @@ sensitive items, and be careful on shared computers.
 Not shared, not sold, not used for advertising or any purpose other than filling forms for you.
 
 ## Changes and contact
-If this policy changes, the date above will change. Questions: YOUR-EMAIL-ADDRESS
+If this policy changes, the date above will change. Questions: sanhithreddy5131@gmail.com
