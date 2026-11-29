@@ -1,0 +1,10 @@
+# NEVER commit personal data
+formhand-private/
+my-answers.json
+formhand-answers*.json
+# real form samples can contain private text; remove this line only after checking each file
+formhand-tests/samples/real-*.html
+# tooling
+node_modules/
+*.zip
+.DS_Store

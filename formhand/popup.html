@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Formhand</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <div class="top">
+    <h1>Formhand</h1>
+    <button id="edit" class="link">Edit my answers</button>
+  </div>
+
+  <section class="site">
+    <div id="host" class="host">Reading this page…</div>
+    <div id="title" class="ttl"></div>
+    <div id="warn" class="warn" hidden></div>
+  </section>
+
+  <div class="actions">
+    <button id="fill" class="primary" disabled>Fill from my answers</button>
+    <button id="learn" disabled>Save answers from this page</button>
+  </div>
+
+  <label class="opt"><input type="checkbox" id="sens"> Include sensitive answers</label>
+  <p class="note">Nothing is submitted. Check every answer, then press Submit yourself.</p>
+
+  <div id="out" aria-live="polite"></div>
+
+  <div class="foot">
+    <button id="undo" class="link">Undo last fill</button>
+    <button id="clear" class="link">Clear highlights</button>
+    <button id="scan" class="link">Check what it can see</button>
+    <button id="snap" class="link">Save test sample</button>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
